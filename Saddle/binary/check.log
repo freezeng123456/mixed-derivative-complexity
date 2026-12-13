@@ -1,0 +1,10 @@
+odd blocks 3 exact count and forced bridge OK
+odd blocks 5 exact count and forced bridge OK
+odd blocks 7 exact count and forced bridge OK
+satellite-32 entries 7 zeros 0 max relative error upper 0.012065360873744218 value error ignoring satellite covariance 0.41467128120008784
+satellite-128 entries 7 zeros 0 max relative error upper 0.0030123831981119097 value error ignoring satellite covariance 0.41432848723323695
+satellite-512 entries 7 zeros 0 max relative error upper 0.0007528491041126178 value error ignoring satellite covariance 0.414242324374061
+rare-10000 entries 4 zeros 0 max relative error upper 2.0061770254033708e-35 value error ignoring satellite covariance None
+rare-0 entries 4 zeros 3 max relative error upper 4.012354050806741e-36 value error ignoring satellite covariance None
+bip-3-2 entries 7 zeros 0 max relative error upper 1.367358902383087e-29 value error ignoring satellite covariance None
+bip-1-0 entries 7 zeros 4 max relative error upper 1.0518145402946823e-30 value error ignoring satellite covariance None

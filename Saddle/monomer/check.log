@@ -1,0 +1,8 @@
+mixed 10 zeros 1 max relative error 0.001394278591550031 omit None
+odd-True 6 zeros 2 max relative error 0.0012493816630193793 omit None
+odd-False 6 zeros 5 max relative error 0.0012493816630193793 omit None
+all-singletons 6 zeros 0 max relative error 0.0010649311328706675 omit None
+erased-512 10 zeros 0 max relative error 0.0035152303521510694 omit 0.22479283913825354
+singleton-8192 3 zeros 0 max relative error 1.4123486258839729e-33 omit None
+singleton-0 3 zeros 2 max relative error 1.2839532962581572e-34 omit None
+empty 10 zeros 0 max relative error 7.772535482678479e-43 omit None

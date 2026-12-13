@@ -1,0 +1,9 @@
+threshold increment above 49/9 [6.58380124134877e-26 +/- 3.07e-41]
+jet equality index 2535301200456458802993406279680 log curvature [2.14745468643498e-30 +/- 3.42e-45]
+integer hole 1014120480182583521197362564301 real support ['[0.33333333333333325009792313431 +/- 4.21e-30]', '[1.0141204801825835211973625643e+30 +/- 0.668]', '[1.2485311529852869441589261969e-16 +/- 1.26e-45]']
+forced endpoint-near case 1 term
+rare third mean [0.00021327648059067093615118898137 +/- 2.03e-33] max terms computed 4
+central third mean [18724.571428571428571428571160 +/- 3.35e-25] max terms computed 7865
+rare mass spread first three orders [43968409.0230674 +/- 1.42e-8]
+same residue max relative difference [1.14455443452002e-5 +/- 3.80e-20]
+central consecutive max relative difference [6.90253292068385e-31 +/- 3.30e-46]

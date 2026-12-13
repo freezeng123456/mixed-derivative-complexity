@@ -1,0 +1,42 @@
+# Internal adversarial review of the equality upper bound
+
+I reviewed only the theorem and proof in Toric.md, lines 1–164. I assumed fixed-dimensional integer counting and the stated log-concave point-summation rule. I found no counterexample at \(C=C_*(w)\). This review does not assess the converse, the two assumed routines, or practical runtime.
+
+## Qualifications for the statement
+
+* **Lines 7–30.** Fix the entire matrix \(V\), including its dimensions and entries. Use ordinary binary numerators and denominators for rational weights. The scaled representation with a binary exponent applies to replies and outputs. If it also compressed the *input weights*, line 83 would fail. For instance, a weight \(2^{-2^b}\) beside a unit weight on a duplicate column can give a positive mean below \(2^{-P(b)}\) for every polynomial \(P\) at a singleton target. Require binary endpoints for the interval of positive jets, including the possibility of an empty interval, and point access at every index in that interval, even at unattainable orders. Charge the cost and bit length of a relative-\(\delta\) reply, polynomial in the input length and \(1/\delta\). Exact zero certification uses that support information.
+* **Line 34.** The “same curvature bound” for shifted derivatives requires \(C\ge0\). For \(C=-1/2\), jets \(1,1,1/2,3/16\) have successive curvature ratios \(1/2,3/4\). Shifting by one violates the bound at index one. Use \(\max(C,0)\) for the upper theorem since weighted Cauchy gives \(\mathcal R(a)\ge1\). This fixes the derivative statement and leaves equality unchanged. Require the support, curvature and oracle guarantees through all requested shifted indices. A shift by \(d\) in \(c\) may require indices through \(n+d\).
+* **Line 87.** Specify support by an LP over **real** nonnegative solutions. A column can vanish at every integer point yet have a positive mean. In the open interval keep the support from line 45 throughout, including in the representative computation.
+
+## Attempts to break the proof
+
+**Lines 38–64, proper faces and equality.** On a nontrivial open order interval the total row is independent of the active coefficient rows. Positive feasibility follows by mixing a simultaneous positive solution with each endpoint. The weighted Gram matrix on independent rows is positive definite. The gradient annihilates \(x''\), and the weighted normal equation gives the stated minimization for \(F''\). For a proper face, a convex combination of inactive columns in the active span could be introduced at small positive scale, compensating on a positive active solution. Separation therefore supplies the required exposing vector. For every active trial direction \(u\), extended by zeros, and full tilt \(a(A)\) from line 56,
+\[
+ C_*\le\mathcal R(a(A))\le
+ \Big(\sum_i a_i(A)\Big)\sum_{i\in I}u_i^2/a_i(A).
+\]
+Taking the limit first and minimizing afterward proves (3) without an interchange of extrema. On consecutive interior orders Jensen gives \(\Delta^2F(s)\ge C_*/s\ge\log(1+C/s)\) for \(0\le C\le C_*\). This uses the whole positive jet interval before imposing lattice constraints. Arithmetic subsequences inherit log concavity.
+
+**Lines 70–105, tiny means and exact zeros.** The tilt identity follows from the log ratios lying in the row space of \(B_I\). A fixed integral spanning set of the kernel gives bounded-degree binomials. Elimination at integer \(s\) produces isolated positive coordinates of polynomial logarithmic height, even at a singleton after recomputing real support. For any feasible integer \(k\), decomposing \(k-x\) in a single closed orthant and subtracting the integer parts of the ray coefficients preserves integrality and feasibility. Each remaining displacement lies coordinatewise between zero and the original displacement. The sum of primitive ray norms bounds the cube radius uniformly. Exact algebraic floors and a constant-size integer search thus certify feasibility. The same nearby point gives (5), since small positive means cost at most \(O_B(P+1)\) in negative log mass at bounded counts. The number of geometric cuts is \(O((P+\log(n+2))/\theta)\). Even the exact rational powers defining them have polynomial bit length. Root isolation and endpoint comparisons also handle cuts met at a single integer or identically on an interval.
+
+**Lines 107–146, lattice transitions.** Freeze \(L,S\) within each cell. The ratios in (6) preserve the weaker bounds \(H/2,2H\). If \(e\) is outside the large-column span, the stated functional bounds the cell's integer diameter by \(O_B(H\theta)\). Otherwise the residue step \(D\) is fixed per subset. On a progression the small-coordinate image discrepancy lies in the large-column span because both the target difference and the large-coordinate image do. A bounded right inverse followed by kernel rounding gives (7). No primitive lattice-basis assumption is needed. The uniform tail loss divided by (5) is below \(\epsilon/100\) for sufficiently large fixed multiplier in \(U\). Thus a feasible source has a retained point. Its translated large counts stay positive since \(U/\sqrt H=U^{-5}\). Any feasible order therefore implies feasibility at the representative, which justifies certifying an entire progression as zero from one failed cube search.
+
+For the mass ratio, a bounded displacement change contributes \(O_B((1+U)/\sqrt H)\) to the quadratic term, and the relative mean change contributes \(O(U^2\theta)\). The small entries cost \(O_B((H+K)\theta)\), regardless of their lower bound. The Stirling error is \(O_B(U^{-3})\). Reversing the injection only needs a retained source in each direction, since the translated set is bounded by the full target mass. No comparison crosses cell boundaries.
+
+**Lines 148–164, computation.** Use consecutive groups of the displayed maximum size except for the final remainder. When the floor is below two the entire retained interval already has \(O_r(1+U^2/\epsilon)\) integers. All box counts and all small-count tuples have polynomial bit cost for fixed \(V\). Algebraic interval comparisons decide box endpoints. Absolute log errors of order \(\epsilon\) after multiplying by \(n\) need \(O(\log n+\log(1/\epsilon))\) extra precision bits, in addition to those for isolating small means. A polynomial-bit exponent suffices for the known factors. Keep the jet's exponent separate when multiplying. Equation (8) and the representative log error together give at most \(\epsilon/10\) in log error before the profile sum. Positive addition preserves the largest relative error. This leaves room for the summation tolerance, rounding and factorial prefactor.
+
+## A joint stress family
+
+Take \(m\) odd and growing, \(V=(2,5,3)\), \(N=2^{6m}\), \(w=(1,1,2^{-5m})\), and fixed accuracy. The tilt satisfies \(x_3=2^{-5m}x_1^{2/3}x_2^{1/3}\).
+
+1. At \(s=(N+1)/5\), an interior integer, \(3k_1+2k_3=1\) is impossible. At \(s=N/2-1\), \(3k_2+k_3=2\) forces \(k_2=0\) although \(x_2>0\).
+2. For \(s=N/2-j\), \(2^m\le j\le2^{m+1}\), the means have orders \(2^{6m},2^m,2^{-2m/3}\), respectively. The first two are large and the lattice step is three. Put \(a=2j\bmod 3\) in \(\{0,1,2\}\). Then \(p_s=\Theta(x_3^a/\sqrt{x_1x_2})\). The lower bound uses \(k_3=a\), with both other counts within a constant of their means. For the upper bound use their maximal Poisson masses and \(\Pr(X_3\ge a)\). Adjacent orders thus have exponentially different masses.
+3. Around \(s=2N/7\) the third mean has order \(2^m\), so all means are large and the lattice step drops to one. The algorithm recomputes the step per cell. Appending an independent column \((0,1)\) to the columns \((v_i,0)\) and taking target \((N,0)\) puts the example on a proper face without changing the threshold. The extra trial component must vanish and its tilt can tend to zero.
+
+For literal saturation at any interior integer \(s_0\), let \(c_*=C_*(w)\), bounded by 13 using the unit tilt. Set
+\[
+ J_s=((s+13)!/13!)^{c_*},\quad
+ q=\frac{1+c_*/s_0}{(1+1/(s_0+13))^{c_*}},\qquad
+ G_s=J_s q^{\max(s-s_0,0)}.
+\]
+Away from \(s_0\) the log curvature is at most \(c_* /(s+13)\le\log(1+c_*/s)\). At \(s_0\) it equals the proposed bound. These are valid finite Taylor data. Bisection with the rational threshold test and absolute log evaluation to \(O(\delta)\) after scaling give a polynomial-cost relative-\(\delta\) jet oracle. This symbolic test exercises the boundary without assuming a strict curvature margin.

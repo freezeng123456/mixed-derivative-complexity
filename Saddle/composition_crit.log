@@ -1,0 +1,6 @@
+direct polynomial coefficients vs. labeled matchings: 5120
+all extreme noise patterns for short intervals: 1530 minimum ratio 0.9636363636363636
+2^200+1 indices flat point queries 1203 ratio 0.9954326923076923
+2^200+1 indices decreasing point queries 1242 ratio 0.9815185254811708
+2^200+1 indices tent point queries 1290 ratio 0.9816105259318186
+geometric tails point queries 60 ratio 0.9914425580929487
