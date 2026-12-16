@@ -1,0 +1,22 @@
+{
+  "red_team_v5": {
+    "scale_invariance": {
+      "queries_base": 96,
+      "queries_shifted": 96,
+      "log_diff_minus_5000": 9.094947017729282e-13
+    },
+    "large_L_128000": {
+      "log_estimate": 2005.3316879818028,
+      "queries": 1298
+    }
+  },
+  "benchmarks": {
+    "five_peak_C100": {
+      "rel_err": 0.5610663700134021,
+      "queries": 96,
+      "c_work": 100.0,
+      "dormant_reactivations": 2
+    }
+  },
+  "elapsed_s": 0.063
+}
